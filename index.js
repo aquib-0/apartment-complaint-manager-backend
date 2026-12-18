@@ -8,8 +8,21 @@ import authRoutes from './routes/authRoutes.js';
 dotenv.config()
 const app = express();
 
+const allowedOrigins = (process.env.CLIENT_ORIGINS || 'http://localhost:5173').split(',')
+.map((origin)=> origin.trim());
 //Middleware
-app.use(cors());
+app.use(cors({
+    origin(origin, callback){
+        if(!origin || allowedOrigins.includes(origin))
+        {
+            return callback(null, true);
+        }
+        return callback(new Error(`Not allowed by CORS: ${origin}`));
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['content-tpye', 'Authorization'],
+    credentials: true
+}));
 app.use(express.json());
 
 // Routes
