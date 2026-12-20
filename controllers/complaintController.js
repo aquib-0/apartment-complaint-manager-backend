@@ -48,7 +48,7 @@ const getComplaintsByUser = async(req, res)=>{
         const {submittedBy} = req.body;
         let complaints = [];
         complaints = await Complaint.find({submittedBy: submittedBy});
-        // console.log(complaints);
+        console.log(complaints);
         res.status(200).json({
             complaints
         });
