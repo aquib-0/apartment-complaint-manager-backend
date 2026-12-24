@@ -7,8 +7,7 @@ import {
     getComplaintsByPriority, 
     getComplaintsByUser, 
     getAllComplaints, 
-    updateComplaintProgress, 
-    updateComplaintPriority
+    updateComplaint
 } from '../controllers/complaintController.js';
 
 const router = express.Router();
@@ -16,9 +15,8 @@ const router = express.Router();
 router.post('/new', protect, addComplaint);
 router.get('/all', protect, authorize('admin'), getAllComplaints);
 router.get('/progress', protect, authorize('admin'), getComplaintsByProgress);
-router.patch('/progress', protect, authorize('admin'), updateComplaintProgress);
 router.get('/priority', protect, authorize('admin'), getComplaintsByPriority);
-router.patch('/priority', protect, authorize('admin'), updateComplaintPriority);
+router.patch('/update', protect, authorize('admin'), updateComplaint);
 router.post('/user', protect, getComplaintsByUser);
 
 export default router;

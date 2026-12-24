@@ -45,9 +45,10 @@ const getComplaintsByPriority = async(req, res)=>{
 
 const getComplaintsByUser = async(req, res)=>{
     try{
+        console.log("req.user:", req.user?._id, " req.body: ", req.body);
         const {submittedBy} = req.body;
         let complaints = [];
-        complaints = await Complaint.find({submittedBy: submittedBy});
+        complaints = await Complaint.find({submittedBy});
         console.log(complaints);
         res.status(200).json({
             complaints
@@ -73,44 +74,21 @@ const getAllComplaints = async(req, res)=>{
     }
 };
 
-const updateComplaintProgress = async(req, res)=>{
+const updateComplaint = async(req, res)=>{
     try{
-        const {progress, complaintId} = req.body;
+        const {complaintId, priority, progress} = req.body;
         const complaint = await Complaint.findById(complaintId);
-        if(!complaint)
-        {
-            res.status(404).json({message: 'Complaint not found in database'});
-        }
-        complaint.progress = progress;
-        await complaint.save();
-        res.status(200).json({
-            complaint: complaint
-        });
-    } catch(error)
-    {
-        console.log("Error: ", error.message);
-        res.status(400).json({message: error.message});
-    }
-};
-
-const updateComplaintPriority = async(req, res)=>{
-    try{
-        const {priority, complaintId} = req.body;
-        const complaint = await Complaint.findById(complaintId);
-        if(!complaint)
-        {
-            res.status(404).json({message: 'Complaint not found in database'});
+        if(!complaint){
+            return res.status(404).json({message: "ComplaintId not found in database!"});
         }
         complaint.priority = priority;
+        complaint.progress = progress;
         await complaint.save();
-        res.status(200).json({
-            complaint: complaint
-        });
-    } catch(error)
-    {
+        return res.status(200).json({complaint: complaint});
+    } catch(error){
         console.log("Error: ", error.message);
-        res.status(400).json({message: error.message});
+        res.status(500).json({message: error.message});
     }
 };
 
-export {addComplaint, getComplaintsByProgress, getComplaintsByPriority, getComplaintsByUser, getAllComplaints, updateComplaintProgress, updateComplaintPriority}
+export {addComplaint, getComplaintsByProgress, getComplaintsByPriority, getComplaintsByUser, getAllComplaints, updateComplaint}
